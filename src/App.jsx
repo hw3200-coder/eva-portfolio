@@ -12,6 +12,7 @@ import CaseDetail from "./pages/CaseDetail.jsx";
 import Creative from "./pages/Creative.jsx";
 import Resume from "./pages/Resume.jsx";
 import Contact from "./pages/Contact.jsx";
+import PortfolioDetail from "./pages/PortfolioDetail.jsx";
 
 export default function App() {
   return (
@@ -27,6 +28,7 @@ export default function App() {
         <Route path="case-studies" element={<CaseStudies lang="en" />} />
         <Route path="case-studies/:slug" element={<CaseDetail lang="en" />} />
         <Route path="creative" element={<Creative lang="en" />} />
+        <Route path="creative/:slug" element={<PortfolioDetail lang="en" />} />
         <Route path="resume" element={<Resume lang="en" />} />
         <Route path="contact" element={<Contact lang="en" />} />
       </Route>
@@ -40,6 +42,7 @@ export default function App() {
         <Route path="case-studies" element={<CaseStudies lang="zh" />} />
         <Route path="case-studies/:slug" element={<CaseDetail lang="zh" />} />
         <Route path="creative" element={<Creative lang="zh" />} />
+        <Route path="creative/:slug" element={<PortfolioDetail lang="zh" />} />
         <Route path="resume" element={<Resume lang="zh" />} />
         <Route path="contact" element={<Contact lang="zh" />} />
       </Route>
