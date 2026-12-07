@@ -44,11 +44,24 @@ export default function PortfolioDetail({ lang }) {
             "面向社交媒体及数字广告的节日营销视觉设计。"
           ),
           assets: [
-            image("design", "christmas-campaign.webp", "Christmas Campaign"),
-            image("design", "black-friday-01.webp", "Black Friday — Concept 01"),
-            image("design", "black-friday-02.webp", "Black Friday — Concept 02"),
+            image(
+              "design",
+              "christmas-campaign.webp",
+              "Christmas Campaign"
+            ),
+            image(
+              "design",
+              "black-friday-01.webp",
+              "Black Friday — Concept 01"
+            ),
+            image(
+              "design",
+              "black-friday-02.webp",
+              "Black Friday — Concept 02"
+            ),
           ],
         },
+
         {
           title: t("02 — Information Design", "02 — 信息设计"),
           desc: t(
@@ -56,40 +69,71 @@ export default function PortfolioDetail({ lang }) {
             "将产品功能及定制规则转化为清晰直观的视觉内容。"
           ),
           assets: [
-            image("design", "charm-guide.webp", "Charm Placement Guide"),
-            image("design", "font-icon-guide.webp", "Typography & Icon Guide"),
-            image("design", "harness-illustration.webp", "Product Illustration"),
-            image("design", "harness-features.webp", "Product Feature Guide"),
+            image(
+              "design",
+              "charm-guide.webp",
+              "Charm Placement Guide"
+            ),
+            image(
+              "design",
+              "font-icon-guide.webp",
+              "Typography & Icon Guide"
+            ),
+            image(
+              "design",
+              "harness-illustration.webp",
+              "Product Illustration"
+            ),
+            image(
+              "design",
+              "harness-features.webp",
+              "Product Feature Guide"
+            ),
           ],
         },
+
         {
-          title: t("03 — AI & Video Production", "03 — AI 与视频制作"),
+          title: t(
+            "03 — AI & Video Production",
+            "03 — AI 与视频制作"
+          ),
           desc: t(
             "Creative video concepts, AI-assisted production and short-form storytelling.",
             "创意视频策划、AI 辅助制作与短视频叙事。"
           ),
+          layout: "video",
           assets: [
-            video(
-              "4b518580217de5b312f33def37518fac_raw.mp4",
-              "Creative Video 01"
-            ),
-            video(
-              "视频一键去字幕-视频节点 3 (1).mp4",
-              "Creative Video 02"
-            ),
+            video("creative-video-01.mp4", "Creative Video 01"),
+            video("creative-video-02.mp4", "Creative Video 02"),
+            video("creative-video-03.mp4", "Creative Video 03"),
+            video("creative-video-04.mp4", "Creative Video 04"),
+            video("creative-video-05.mp4", "Creative Video 05"),
           ],
         },
+
         {
-          title: t("04 — Product Photography", "04 — 产品摄影"),
+          title: t(
+            "04 — Product Photography",
+            "04 — 产品摄影"
+          ),
           desc: t(
             "Product imagery focusing on composition, details and visual identity.",
             "注重构图、产品细节与品牌视觉风格的摄影作品。"
           ),
           assets: [
-            image("photography", "商品图 (5).png", "Product Photography 01"),
-            image("photography", "商品图 (4).png", "Product Photography 02"),
+            image(
+              "photography",
+              "商品图 (5).png",
+              "Product Photography 01"
+            ),
+            image(
+              "photography",
+              "商品图 (4).png",
+              "Product Photography 02"
+            ),
           ],
         },
+
         {
           title: t("05 — Event Promotion", "05 — 活动宣传"),
           desc: t(
@@ -97,7 +141,11 @@ export default function PortfolioDetail({ lang }) {
             "面向线下社区活动的宣传视觉设计。"
           ),
           assets: [
-            image("design", "easter-event.webp", "Easter Community Event"),
+            image(
+              "design",
+              "easter-event.webp",
+              "Easter Community Event"
+            ),
           ],
         },
       ],
@@ -116,9 +164,18 @@ export default function PortfolioDetail({ lang }) {
         "内容策划、舆情监测与受众互动。"
       ),
       metrics: [
-        { value: "29.3M", label: t("Campaign Views", "活动阅读量") },
-        { value: "#11", label: t("Trending Rank", "热搜排名") },
-        { value: "+8%", label: t("Open Rate Increase", "打开率增长") },
+        {
+          value: "29.3M",
+          label: t("Campaign Views", "活动阅读量"),
+        },
+        {
+          value: "#11",
+          label: t("Trending Rank", "热搜排名"),
+        },
+        {
+          value: "+8%",
+          label: t("Open Rate Increase", "打开率增长"),
+        },
       ],
       sections: [],
     },
@@ -130,13 +187,22 @@ export default function PortfolioDetail({ lang }) {
         "Community Engagement & Events",
         "社区传播与活动协调"
       ),
-      role: t("Director of Media Department", "媒体部门负责人"),
+      role: t(
+        "Director of Media Department",
+        "媒体部门负责人"
+      ),
       description: t(
         "Supporting Chinese international students through digital communications and cultural events.",
         "通过数字传播及文化活动，帮助中国国际学生融入校园生活。"
       ),
       metrics: [
-        { value: "+13%", label: t("RedNote Follower Growth", "小红书粉丝增长") },
+        {
+          value: "+13%",
+          label: t(
+            "RedNote Follower Growth",
+            "小红书粉丝增长"
+          ),
+        },
       ],
       sections: [],
     },
@@ -159,46 +225,76 @@ export default function PortfolioDetail({ lang }) {
 
   return (
     <div className="projectPortfolio">
-
-      <Link className="btn btnGhost" to={`/${lang}/creative`}>
+      <Link
+        className="btn btnGhost"
+        to={`/${lang}/creative`}
+      >
         {t("← Back to Portfolio", "← 返回作品集")}
       </Link>
 
-      {/* Project introduction */}
+      {/* Project Introduction */}
       <header
         className="portfolioHero"
         style={{ background: project.color }}
       >
         <div className="kicker">{project.name}</div>
+
         <h1 className="h1">{project.title}</h1>
-        <div className="portfolioRole">{project.role}</div>
+
+        <div className="portfolioRole">
+          {project.role}
+        </div>
+
         <p className="p">{project.description}</p>
       </header>
 
-      {/* Metrics */}
+      {/* Performance Metrics */}
       {project.metrics && (
         <div className="section grid grid3">
           {project.metrics.map((metric) => (
-            <div className="card" key={metric.label}>
-              <div style={{ fontSize: 36, fontWeight: 700 }}>
+            <div
+              className="card"
+              key={metric.label}
+            >
+              <div
+                style={{
+                  fontSize: 36,
+                  fontWeight: 700,
+                }}
+              >
                 {metric.value}
               </div>
-              <div className="cardMeta">{metric.label}</div>
+
+              <div className="cardMeta">
+                {metric.label}
+              </div>
             </div>
           ))}
         </div>
       )}
 
-      {/* Project sections */}
+      {/* Portfolio Sections */}
       {project.sections.map((section) => (
-        <section className="portfolioSection" key={section.title}>
+        <section
+          className="portfolioSection"
+          key={section.title}
+        >
           <h2>{section.title}</h2>
+
           <p className="p">{section.desc}</p>
 
-          <div className="portfolioMediaGrid">
+          <div
+            className={`portfolioMediaGrid ${
+              section.layout === "video"
+                ? "portfolioVideoGrid"
+                : ""
+            }`}
+          >
             {section.assets.map((asset) => (
-              <figure className="portfolioMediaCard" key={asset.src}>
-
+              <figure
+                className="portfolioMediaCard"
+                key={asset.src}
+              >
                 {asset.type === "video" ? (
                   <video
                     src={asset.src}
@@ -221,14 +317,16 @@ export default function PortfolioDetail({ lang }) {
                   </button>
                 )}
 
-                <figcaption>{asset.title}</figcaption>
+                <figcaption>
+                  {asset.title}
+                </figcaption>
               </figure>
             ))}
           </div>
         </section>
       ))}
 
-      {/* Image preview */}
+      {/* Full-size Image Preview */}
       <dialog
         ref={dialogRef}
         className="portfolioDialog"
@@ -242,12 +340,16 @@ export default function PortfolioDetail({ lang }) {
           className="portfolioClose"
           onClick={() => dialogRef.current.close()}
           type="button"
+          aria-label={t("Close preview", "关闭预览")}
         >
           ×
         </button>
 
         {selected && (
-          <img src={selected.src} alt={selected.title} />
+          <img
+            src={selected.src}
+            alt={selected.title}
+          />
         )}
       </dialog>
 
@@ -280,6 +382,11 @@ export default function PortfolioDetail({ lang }) {
           margin-top: 24px;
         }
 
+        .portfolioVideoGrid {
+          grid-template-columns: repeat(5, minmax(0, 1fr));
+          gap: 16px;
+        }
+
         .portfolioMediaCard {
           margin: 0;
           overflow: hidden;
@@ -288,12 +395,19 @@ export default function PortfolioDetail({ lang }) {
           background: #fff;
         }
 
-        .portfolioMediaCard img,
-        .portfolioMediaCard video {
+        .portfolioMediaCard img {
           display: block;
           width: 100%;
           height: auto;
           object-fit: contain;
+        }
+
+        .portfolioMediaCard video {
+          display: block;
+          width: 100%;
+          aspect-ratio: 9 / 16;
+          object-fit: contain;
+          background: #111;
         }
 
         .portfolioImageButton {
@@ -345,16 +459,36 @@ export default function PortfolioDetail({ lang }) {
           cursor: pointer;
         }
 
+        @media (max-width: 900px) {
+          .portfolioVideoGrid {
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+          }
+        }
+
         @media (max-width: 768px) {
           .portfolioMediaGrid {
             grid-template-columns: repeat(2, minmax(0, 1fr));
             gap: 16px;
+          }
+
+          .portfolioHero {
+            padding: 28px 24px;
           }
         }
 
         @media (max-width: 480px) {
           .portfolioMediaGrid {
             grid-template-columns: 1fr;
+          }
+
+          .portfolioVideoGrid {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 12px;
+          }
+
+          .portfolioVideoGrid figcaption {
+            font-size: 12px;
+            padding: 10px;
           }
         }
       `}</style>
