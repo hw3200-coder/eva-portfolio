@@ -1,7 +1,7 @@
 import React from "react";
 import { Link } from "react-router-dom";
 
-export default function Creative({ lang }) {
+export default function Creative({ lang, portfolioPath = `/${lang}/creative` }) {
   const isZh = lang === "zh";
   const t = (en, zh) => (isZh ? zh : en);
 
@@ -71,7 +71,7 @@ export default function Creative({ lang }) {
           {projects.map((project) => (
             <Link
               key={project.id}
-              to={`/${lang}/creative/${project.id}`}
+              to={`${portfolioPath}/${project.id}`}
               className="card cardShadow portfolioCard"
               style={{
                 overflow: "hidden",
