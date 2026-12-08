@@ -3,7 +3,7 @@ import { Link, useParams } from "react-router-dom";
 
 const base = "/portfolio/purry-purry";
 
-export default function PortfolioDetail({ lang }) {
+export default function PortfolioDetail({ lang, portfolioPath = `/${lang}/creative` }) {
   const { slug } = useParams();
   const t = (en, zh) => (lang === "zh" ? zh : en);
 
@@ -290,7 +290,7 @@ export default function PortfolioDetail({ lang }) {
 
   if (!project) {
     return (
-      <Link to={`/${lang}/creative`}>
+      <Link to={portfolioPath}>
         {t("Back to Portfolio", "返回作品集")}
       </Link>
     );
@@ -305,7 +305,7 @@ export default function PortfolioDetail({ lang }) {
     <div className="projectPortfolio">
       <Link
         className="btn btnGhost"
-        to={`/${lang}/creative`}
+        to={portfolioPath}
       >
         {t("← Back to Portfolio", "← 返回作品集")}
       </Link>
