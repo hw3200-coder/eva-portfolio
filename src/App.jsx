@@ -1,5 +1,5 @@
 import React from "react";
-import { Navigate, Route, Routes } from "react-router-dom";
+import { Navigate, Outlet, Route, Routes } from "react-router-dom";
 
 import Layout from "./components/Layout.jsx";
 
@@ -18,6 +18,21 @@ export default function App() {
   return (
     <Routes>
       <Route path="/" element={<Navigate to="/en" replace />} />
+
+      {["en", "zh"].map((lang) => {
+        const portfolioPath = `/${lang}/portfolio`;
+        return (
+          <Route
+            key={lang}
+            path={portfolioPath}
+            element={<main className="container page"><Outlet /></main>}
+          >
+            <Route index element={<Creative lang={lang} portfolioPath={portfolioPath} />} />
+            <Route path=":slug" element={<PortfolioDetail lang={lang} portfolioPath={portfolioPath} />} />
+            <Route path="*" element={<Navigate to={portfolioPath} replace />} />
+          </Route>
+        );
+      })}
 
       {/* EN */}
       <Route path="/en" element={<Layout lang="en" />}>
